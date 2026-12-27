@@ -116,6 +116,8 @@ class Job:
         skills=None,
         priority=None,
         time_windows=None,
+        delivery=None,
+        pickup=None,
     ):
         """
         Create a job object for the optimization endpoint.
@@ -133,7 +135,8 @@ class Job:
         :param service: Optional job service duration in seconds
         :type service: int
 
-        :param amount: An array of integers describing multidimensional quantities.
+        :param amount: Legacy quantities for delivery. VROOM uses this field only when
+            both delivery and pickup are omitted.
         :type amount: list of int or tuple of int
 
         :param skills: An array of integers defining mandatory skills for this job.
@@ -144,6 +147,12 @@ class Job:
 
         :param time_windows: An array of time_window objects describing valid slots for job service start.
         :type time_windows: list of lists of int
+
+        :param delivery: Quantities to unload at this job, one per vehicle capacity dimension.
+        :type delivery: list of int or tuple of int
+
+        :param pickup: Quantities to load at this job, one per vehicle capacity dimension.
+        :type pickup: list of int or tuple of int
         """
 
         self.id = id
@@ -168,6 +177,12 @@ class Job:
 
         if time_windows is not None:
             self.time_windows = time_windows
+
+        if delivery is not None:
+            self.delivery = delivery
+
+        if pickup is not None:
+            self.pickup = pickup
 
 
 class ShipmentStep:

@@ -1,5 +1,6 @@
 # Unreleased
 
+- support delivery and pickup quantities on optimization jobs
 - add 'intersections'-parameter to isochrones
 
 ## 2.2.0

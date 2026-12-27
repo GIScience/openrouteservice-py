@@ -93,6 +93,50 @@ class OptimizationTest(_test.TestCase):
             [v.__dict__ for v in vehicles],
         )
 
+    def test_job_positional_amount(self):
+        job = Job(1, PARAM_POINT, None, 60, [3], [2], 1, [[0, 3600]])
+        self.assertEqual(
+            vars(job),
+            {
+                "id": 1,
+                "location": PARAM_POINT,
+                "service": 60,
+                "amount": [3],
+                "skills": [2],
+                "priority": 1,
+                "time_windows": [[0, 3600]],
+            },
+        )
+
+    @responses.activate
+    def test_job_delivery_and_pickup(self):
+        responses.add(
+            responses.POST, "https://api.heigit.org/vroom/v0", json={}
+        )
+        jobs = [
+            Job(1, location=PARAM_LINE[0], delivery=[4, 0]),
+            Job(2, location=PARAM_LINE[1], pickup=(0, 2)),
+            Job(3, location=PARAM_POINT, delivery=[1, 0], pickup=[0, 1]),
+        ]
+        vehicles = [Vehicle(1, start=PARAM_POINT, capacity=[5, 3])]
+
+        self.client.optimization(jobs=jobs, vehicles=vehicles)
+
+        payload = json.loads(responses.calls[0].request.body)
+        self.assertEqual(
+            payload["jobs"],
+            [
+                {"id": 1, "location": PARAM_LINE[0], "delivery": [4, 0]},
+                {"id": 2, "location": PARAM_LINE[1], "pickup": [0, 2]},
+                {
+                    "id": 3,
+                    "location": PARAM_POINT,
+                    "delivery": [1, 0],
+                    "pickup": [0, 1],
+                },
+            ],
+        )
+
     @responses.activate
     def test_full_optimization(self):
         query = deepcopy(ENDPOINT_DICT["optimization"])
