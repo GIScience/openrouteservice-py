@@ -18,7 +18,7 @@
 #
 
 """Initialize openrouteservice."""
-import importlib
+import importlib.metadata
 
 __version__ = importlib.metadata.version("openrouteservice")
 

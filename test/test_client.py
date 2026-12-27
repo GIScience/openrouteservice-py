@@ -18,6 +18,10 @@
 #
 """Tests for client module."""
 
+import subprocess
+import sys
+from pathlib import Path
+
 import responses
 import time
 
@@ -27,6 +31,19 @@ import test as _test
 
 
 class ClientTest(_test.TestCase):
+    def test_import_in_fresh_interpreter(self):
+        # Test runners can import importlib.metadata before the package does.
+        output = subprocess.check_output(
+            [
+                sys.executable,
+                "-c",
+                "import openrouteservice; print(openrouteservice.__version__)",
+            ],
+            cwd=Path(__file__).resolve().parents[1],
+            text=True,
+        )
+        self.assertEqual(output.strip(), openrouteservice.__version__)
+
     def test_no_api_key(self):
         with self.assertRaises(ValueError):
             client = openrouteservice.Client()
