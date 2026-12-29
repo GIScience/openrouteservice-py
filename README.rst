@@ -29,6 +29,7 @@ It performs requests against our API's for
 - directions_
 - isochrones_
 - `matrix routing calculations`_
+- snapping_
 - places_
 - elevation_
 - `Pelias geocoding`_
@@ -59,6 +60,7 @@ By using this library, you agree to the ORS `terms and conditions`_.
 .. _`Pelias structured geocoding`: https://github.com/pelias/documentation/blob/master/structured-geocoding.md
 .. _`Pelias autocomplete`: https://github.com/pelias/documentation/blob/master/autocomplete.md
 .. _isochrones: https://openrouteservice.org/documentation/#/reference/isochrones/isochrones/isochrones-service
+.. _snapping: https://giscience.github.io/openrouteservice/api-reference/endpoints/snapping/
 .. _elevation: https://github.com/GIScience/openelevationservice/
 .. _`reverse geocoding`: https://openrouteservice.org/documentation/#/reference/geocoding/geocoding/geocoding-service
 .. _`matrix routing calculations`: https://openrouteservice.org/documentation/#/reference/matrix/matrix/matrix-service-(post)
@@ -125,6 +127,16 @@ Basic example
 	routes = client.directions(coords)
 
 	print(routes)
+
+To find the nearest walkable edge within 100 metres of each point, use the
+same client and coordinates. A point with no match has a ``None`` entry in
+the JSON response.
+
+.. code:: python
+
+    result = client.snap(coords, profile="foot-walking", radius=100)
+    for point, match in zip(coords, result["locations"]):
+        print(point, match["location"] if match else None)
 
 For convenience, all request performing module methods are wrapped inside the ``client`` class. This has the
 disadvantage, that your IDE can't auto-show all positional and optional arguments for the
