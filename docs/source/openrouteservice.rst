@@ -9,7 +9,7 @@ openrouteservice\.client module
 
 .. automodule:: openrouteservice.client
     :members:
-    :exclude-members: directions, isochrones, distance_matrix, places, pelias_reverse, pelias_search, pelias_structured, pelias_autocomplete, elevation_line, elevation_point, optimization
+    :exclude-members: directions, isochrones, distance_matrix, snap, places, pelias_reverse, pelias_search, pelias_structured, pelias_autocomplete, elevation_line, elevation_point, optimization
     :show-inheritance:
 
 openrouteservice\.convert module
@@ -43,6 +43,15 @@ openrouteservice\.distance\_matrix module
     :members:
     :undoc-members:
     :show-inheritance:
+
+openrouteservice\.snap module
+-----------------------------
+
+.. automodule:: openrouteservice.snap
+    :members:
+    :undoc-members:
+    :show-inheritance:
+    :no-index:
 
 openrouteservice\.geocode module
 ----------------------------------

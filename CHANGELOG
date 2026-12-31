@@ -1,5 +1,6 @@
 # Unreleased
 
+- add `Client.snap` for snapping locations to the routing network
 - add 'intersections'-parameter to isochrones
 
 ## 2.2.0

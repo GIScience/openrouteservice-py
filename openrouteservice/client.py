@@ -254,7 +254,7 @@ class Client:
     def _get_body(response):
         """Returns the body of a response object, raises status code exceptions if necessary."""
         content_type = response.headers["Content-Type"]
-        #TODO: correctly parse mime type from header
+        # TODO: correctly parse mime type from header
         if "application/gpx+xml" in content_type:
             body = response.text
         else:
@@ -298,6 +298,7 @@ class Client:
 
 from openrouteservice.directions import directions  # noqa
 from openrouteservice.distance_matrix import distance_matrix  # noqa
+from openrouteservice.snap import snap  # noqa
 from openrouteservice.elevation import elevation_point  # noqa
 from openrouteservice.elevation import elevation_line  # noqa
 from openrouteservice.isochrones import isochrones  # noqa
@@ -336,6 +337,7 @@ def _make_api_method(func):
 
 Client.directions = _make_api_method(directions)
 Client.distance_matrix = _make_api_method(distance_matrix)
+Client.snap = _make_api_method(snap)
 Client.elevation_point = _make_api_method(elevation_point)
 Client.elevation_line = _make_api_method(elevation_line)
 Client.isochrones = _make_api_method(isochrones)
