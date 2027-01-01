@@ -13,7 +13,7 @@ responses = ">=0.23.1"
 poetry2conda = "^0.3.0"
 
 
-[tool.poetry.dev-dependencies]
+[tool.poetry.group.dev.dependencies]
 pytest = ">=7.3.1"
 pytest-cov = ">=4.1.0"
 yapf = ">=0.33.0"
