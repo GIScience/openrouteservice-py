@@ -17,6 +17,8 @@
 # the License.
 #
 """Tests for the distance matrix module."""
+import json
+
 import responses
 import test as _test
 
@@ -43,3 +45,28 @@ class DistanceMatrixTest(_test.TestCase):
 
         resp = self.client.distance_matrix(**query)
         self.assertEqual(resp, self.valid_query)
+
+    @responses.activate
+    def test_metrics_in_request_body(self):
+        responses.add(
+            responses.POST,
+            "https://api.heigit.org/openrouteservice/v2/matrix/{}/json".format(
+                self.valid_query["profile"]
+            ),
+            json={},
+        )
+
+        for metrics, expected in (
+            ("distance", ["distance"]),
+            ("duration", ["duration"]),
+            (["duration", "distance"], ["duration", "distance"]),
+            (None, None),
+            ([], None),
+        ):
+            with self.subTest(metrics=metrics):
+                self.client.distance_matrix(PARAM_LINE, metrics=metrics)
+                body = json.loads(responses.calls[-1].request.body)
+                if expected is None:
+                    self.assertNotIn("metrics", body)
+                else:
+                    self.assertEqual(body["metrics"], expected)
