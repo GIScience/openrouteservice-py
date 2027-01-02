@@ -56,9 +56,9 @@ def distance_matrix(
         (starting with 0). If not passed, all indices are considered.
     :type destinations: list or tuple
 
-    :param metrics: Specifies a list of returned metrics. One or more of ["distance",
-        "duration"]. Default ['duration'].
-    :type metrics: list of strings
+    :param metrics: Request a single metric, e.g. "distance", or a list
+        of metrics, e.g. ["distance", "duration"]. Default ["duration"].
+    :type metrics: string or list of strings
 
     :param resolve_locations: Specifies whether given locations are resolved or
         not. If set 'true', every element in destinations and sources will
@@ -111,7 +111,7 @@ def distance_matrix(
         params["destinations"] = destinations
 
     if metrics:
-        params["metrics"] = metrics
+        params["metrics"] = [metrics] if isinstance(metrics, str) else metrics
 
     if resolve_locations is not None:
         params["resolve_locations"] = resolve_locations
